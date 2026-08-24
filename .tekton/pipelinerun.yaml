@@ -5,7 +5,7 @@ metadata:
   annotations:
     # Trigger on push to main branch or any pull request
     pipelinesascode.tekton.dev/on-event: "[push, pull_request]"
-    pipelinesascode.tekton.dev/on-target-branch: "[main]"
+    pipelinesascode.tekton.dev/on-target-branch: "[test]"
     # Limit the number of retained runs to save cluster resources
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
