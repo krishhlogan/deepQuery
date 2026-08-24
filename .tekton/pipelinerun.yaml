@@ -1,0 +1,21 @@
+apiVersion: tekton.dev/v1beta1
+kind: PipelineRun
+metadata:
+  name: deepquery-pr-pipeline
+  annotations:
+    # Trigger on push to main branch or any pull request
+    pipelinesascode.tekton.dev/on-event: "[push, pull_request]"
+    pipelinesascode.tekton.dev/on-target-branch: "[main]"
+    # Limit the number of retained runs to save cluster resources
+    pipelinesascode.tekton.dev/max-keep-runs: "3"
+spec:
+  pipelineSpec:
+    tasks:
+      - name: hello-world-test
+        taskSpec:
+          steps:
+            - name: echo
+              image: alpine
+              script: |
+                echo "Hello from Pipelines as Code!"
+                echo "This triggered from the deepQuery repo."
